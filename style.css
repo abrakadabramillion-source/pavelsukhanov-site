@@ -570,6 +570,52 @@ section[id] { scroll-margin-top: 72px; }
   text-align: right;
 }
 
+/* Отдельные услуги */
+.services {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 96px) var(--gutter) 0;
+}
+
+.services h2 { font-size: clamp(30px, 4vw, 48px); }
+
+.service-list {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 40px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 6px 28px;
+}
+
+.service-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.service-row h3 {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.service-price {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 19px;
+  white-space: nowrap;
+}
+
 /* Контакты */
 .contact {
   padding-bottom: clamp(72px, 10vw, 120px);
@@ -633,6 +679,16 @@ section[id] { scroll-margin-top: 72px; }
 }
 
 @media (max-width: 900px) {
+  .service-list { grid-template-columns: 1fr; }
+  .service-row:last-child { border-bottom: 0; }
+}
+
+@media (min-width: 901px) {
+  .service-row:nth-last-child(-n+2):nth-child(odd),
+  .service-row:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 900px) {
   .steps { grid-template-columns: repeat(2, 1fr); border-top: 0; gap: 40px 24px; }
   .steps li { border-top: 2px solid var(--ink); }
   .plan-grid { grid-template-columns: 1fr; }
@@ -657,6 +713,8 @@ section[id] { scroll-margin-top: 72px; }
   .steps { grid-template-columns: 1fr; }
   .contact-links { grid-template-columns: 1fr; }
   .care-row { grid-template-columns: 1fr; padding: 22px 20px; }
+  .service-list { padding: 4px 20px; }
+  .service-row { flex-direction: column; gap: 4px; }
   .care-row .care-price { text-align: left; grid-row: auto; }
   .contact-link { padding: 22px 20px; }
   .hero-actions .btn { width: 100%; text-align: center; }
