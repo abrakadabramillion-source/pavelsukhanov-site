@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Tektur:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -110,6 +110,7 @@
     <a href="#plans">Тарифы</a>
     <a href="#care">Сопровождение</a>
     <a href="#services">Услуги</a>
+    <a href="#about">Обо мне</a>
     <a href="#contact">Контакты</a>
   </nav>
   <a class="btn btn-small" href="https://t.me/spaspb755" target="_blank" rel="noopener">Telegram</a>
@@ -307,6 +308,47 @@
     </ul>
   </section>
 
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about-grid">
+      <figure class="about-photo">
+        <img src="img/pavel.jpg" width="800" height="1200" alt="Павел Суханов за рабочим столом с ноутбуком" loading="lazy">
+      </figure>
+
+      <div class="about-text">
+        <h2 id="about-title">Обо мне</h2>
+        <p class="about-lead">Меня зовут Павел Суханов. Я собираю контент-заводы: системы, которые сами пишут, оформляют и публикуют контент для бизнеса.</p>
+        <p>Начинал с интереса к нейросетям и дошёл до рабочих связок: от анализа бизнеса и контент-плана до статей, каруселей, видео и автопостинга. Сам пользуюсь тем, что продаю, поэтому знаю, где такие системы ломаются, и настраиваю их так, чтобы они работали без вашего участия.</p>
+        <p>Учился у практиков и подтверждаю это дипломами: по нейросетям и по продвижению личного бренда в соцсетях.</p>
+        <ul class="about-facts">
+          <li>Выпускник 40 потока Школы ТЕРРА – Школы Нейросетей</li>
+          <li>Номинация «Маэстро нейромузыки»</li>
+          <li>Почётное звание «Звезда соцсетей» от школы «Соцсети для бизнеса»</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="docs-title">Дипломы</h3>
+    <ul class="docs">
+      <li>
+        <a class="doc" href="img/diploma-terra.jpg" data-doc="Диплом выпускника 40 потока Школы ТЕРРА – Школы Нейросетей">
+          <img src="img/diploma-terra.jpg" width="1413" height="2000" alt="Диплом выпускника 40 потока Школы ТЕРРА, номинация «Маэстро нейромузыки»" loading="lazy">
+          <span class="doc-cap">Школа ТЕРРА, номинация «Маэстро нейромузыки»</span>
+        </a>
+      </li>
+      <li>
+        <a class="doc doc-wide" href="img/certificate-socseti.jpg" data-doc="Сертификат школы «Соцсети для бизнеса», звание «Звезда соцсетей»">
+          <img src="img/certificate-socseti.jpg" width="1700" height="1186" alt="Сертификат школы «Соцсети для бизнеса», почётное звание «Звезда соцсетей»" loading="lazy">
+          <span class="doc-cap">«Соцсети для бизнеса», звание «Звезда соцсетей»</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр диплома">
+    <form method="dialog"><button class="lightbox-close" aria-label="Закрыть">Закрыть</button></form>
+    <img src="" alt="">
+  </dialog>
+
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Расскажите о своём бизнесе – подскажу, какой тариф подойдёт</h2>
     <div class="contact-links">
@@ -328,5 +370,21 @@
   <span>Автогенерация и автопостинг контента</span>
 </footer>
 
+<script>
+(function () {
+  var dlg = document.getElementById('lightbox');
+  if (!dlg || !dlg.showModal) return;
+  var img = dlg.querySelector('img');
+  document.querySelectorAll('.doc').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      img.src = a.getAttribute('href');
+      img.alt = a.getAttribute('data-doc');
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
 </body>
 </html>
